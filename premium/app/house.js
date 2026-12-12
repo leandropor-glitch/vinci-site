@@ -56,31 +56,38 @@ function power(x){
 }
 function dimmer(x){
  const y=current(x), level=Number.isFinite(y.nivel)?Math.max(0,Math.min(100,y.nivel)):null;
- const fill=y.estado==='off'?0:level??0, text=(level!=null?fill+'%':labelState(y));
+ const fill=y.estado==='off'?0:level??0, text=fill+'%';
  const layer='<span>'+esc(x.nome)+'</span><span data-lvl>'+esc(text)+'</span>';
- return '<div class="dimmer"><div class="light" style="--level:'+fill+'%"><span class="light-text" aria-hidden="true">'+layer+'</span><span class="light-text filled" aria-hidden="true">'+layer+'</span><input data-dim="'+esc(x.id)+'" type="range" min="0" max="100" value="'+fill+'" aria-label="'+esc('Nível de '+x.nome)+'" '+(level==null?'aria-valuetext="Nível ainda não confirmado"':'')+'></div>'+lastText(x.id)+'</div>';
+ return '<div class="dimmer"><div class="light" style="--level:'+fill+'%"><span class="light-text" aria-hidden="true">'+layer+'</span><span class="light-text filled" aria-hidden="true">'+layer+'</span><input data-dim="'+esc(x.id)+'" type="range" min="0" max="100" value="'+fill+'" aria-label="'+esc('Nível de '+x.nome)+'" '+(level==null?'aria-valuetext="0%, posição inicial neutra"':'')+'></div>'+lastText(x.id)+'</div>';
 }
 function lightControls(xs){
  return xs.map(x=>can(x,'nivel')&&!protectedItem(x)?dimmer(x):'<div>'+power(x)+lastText(x.id)+'</div>').join('');
 }
+function deviceTile(x){
+ const state=current(x).estado, value=state==='on'?'off':'on';
+ return '<div class="device-cell">'+btn(x.nome,'power',x.id,{glyph:sceneIcon(x.nome),value,
+  name:(value==='on'?'Ligar ':'Desligar ')+x.nome,selected:state==='on',css:'scene-tile device-tile'})+lastText(x.id)+'</div>';
+}
 function cooling(xs){
  if(!xs.length)return '';
  const x=xs.find(i=>i.id===selectedAir)||xs[0], y=current(x), known=Number.isFinite(y.alvo);
- const tabs=xs.length>1?'<div class="pill-row air-tabs">'+xs.map(i=>btn(i.nome,'air',i.id,{selected:i.id===x.id})).join('')+'</div>':'';
+ const tabs='<div class="pill-row air-tabs">'+xs.map(i=>btn(i.nome,'air',i.id,{selected:i.id===x.id})).join('')+'</div>';
  const steps=can(x,'clima')&&known?btn('−','climate',x.id,{value:-1,name:'Diminuir temperatura'})+btn('+','climate',x.id,{value:1,name:'Aumentar temperatura'}):'';
- return tabs+'<article class="air-unit"><h3>'+esc(x.nome)+'</h3><div class="air-display"><svg viewBox="0 0 100 66" aria-hidden="true"><defs><linearGradient id="air-blue"><stop stop-color="#22C3E6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M9 59a42 42 0 1 1 82 0" fill="none" stroke="url(#air-blue)" stroke-width="6" stroke-linecap="round"/></svg><strong>'+esc(known?y.alvo+' °C':'—')+'</strong></div><div class="pill-row">'+steps+power(x)+'</div>'+lastText(x.id)+'</article>';
-}
-function mini(title,x,g){
- if(!x)return '';
- return '<div class="card small-card"><div>'+icon(g)+'</div><strong>'+title+'</strong><small>'+esc(x.nome)+'</small></div>';
+ const value=y.estado==='on'?'off':'on', text=value==='on'?'Ligar':'Desligar';
+ const toggle=can(x,'ligar')?btn(text,'power',x.id,{value,selected:y.estado==='on',css:known?'air-power':'air-power air-center'}):'';
+ return tabs+'<article class="air-unit"><div class="air-display"><svg viewBox="0 0 128 80" aria-hidden="true"><defs><linearGradient id="air-blue"><stop stop-color="#22C3E6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M13 73a52 52 0 1 1 102 0" fill="none" stroke="url(#air-blue)" stroke-width="6" stroke-linecap="round"/></svg>'+
+ (known?'<strong>'+esc(y.alvo+' °C')+'</strong>':toggle||'<strong>—</strong>')+'</div>'+
+ (steps||known&&toggle?'<div class="pill-row">'+steps+(known?toggle:'')+'</div>':'')+lastText(x.id)+'</article>';
 }
 function render(){
  const scroll=shell.querySelector('.nav')?.scrollTop||0;
  const lists=[...shell.querySelectorAll('[data-preserve-scroll]')].map(e=>[e.dataset.preserveScroll,e.scrollTop]);
  const cats=panel.categorias||[], all=panel.cenas||[], items=itemList();
  const allowed=g=>cats.find(x=>x.id===g)?.itens.filter(i=>can(i,'ligar')||can(i,'nivel')||can(i,'clima'))||[];
- const lights=forRoom(allowed('luzes'),Infinity), air=forRoom(allowed('clima').filter(x=>x.tipo==='ar'),12), media=forRoom(allowed('midia'),12);
- const others=forRoom([...allowed('energia'),...allowed('outros'),...allowed('portas')],8);
+ const isLight=x=>x.tipo==='luz'||(!protectedItem(x)&&/\b(luz(?:es)?|luminaria|led|iluminacao|lampada|spot|arandela|lustre)\b/.test(norm(x.nome)));
+ const otherGroups=['energia','outros','portas'].flatMap(allowed);
+ const lights=forRoom([...allowed('luzes'),...otherGroups.filter(isLight)],Infinity), air=forRoom(allowed('clima').filter(x=>x.tipo==='ar'),12), media=forRoom(allowed('midia'),12);
+ const others=forRoom(otherGroups.filter(x=>!isLight(x)&&can(x,'ligar')),Infinity);
  const currentScenes=forRoom(all,all.length), mediaScenes=media.length?currentScenes.filter(isMedia):[];
  const displayScenes=currentScenes.filter(x=>!mediaScenes.includes(x)).slice(0,8);
  const top=(room?currentScenes:panel.atalhos||[]).slice(0,4);
@@ -93,15 +100,14 @@ function render(){
  const lighting=card('Luzes',lights.length?'<div class="device-stack light-stack" data-preserve-scroll="luzes">'+lightControls(lights)+'</div>':'');
  const climate=card('Ar-condicionado',cooling(air));
  const playback=card('Mídia',media.length?'<div class="device-stack">'+media.map(x=>power(x)+lastText(x.id)).join('')+'</div>'+(mediaScenes.length?'<div class="scene-grid">'+mediaScenes.slice(0,8).map(sceneButton).join('')+'</div>':''):'');
- const extras=card('Aparelhos',others.length?'<div class="device-stack light-stack" data-preserve-scroll="aparelhos">'+lightControls(others)+'</div>':'');
- const minis=[mini('Clima',air[0],'cold'),mini('Porta',items.find(x=>security(x.nome)&&(!room||norm(x.ambiente)===norm(room))),'lock'),mini('Som',media.find(x=>x.tipo==='som'),'audio')].filter(Boolean);
+ const extras=card('Aparelhos',others.length?'<div class="device-grid light-stack" data-preserve-scroll="aparelhos">'+others.map(deviceTile).join('')+'</div>':'');
  const rooms=['',...(panel.ambientes||[])].map(r=>btn(r? r.toLocaleLowerCase('pt-BR').replace(/^./u,x=>x.toLocaleUpperCase('pt-BR')):'Todos','room',r,{selected:r===room})).join('');
  const content=view==='settings'?card('Conectar sua casa','<p>'+esc(panel.casa?'Casa vinculada pelo Felyx: '+panel.casa:'Nenhuma casa vinculada a esta conta.')+'</p>'):
  panel.conectado?'<div class="pill-row real-rooms" id="real-rooms" aria-label="Ambientes">'+rooms+'</div><div class="dashboard-grid">'+
- [now+scenes,lighting+extras,climate+playback+(minis.length?'<div class="small-cards">'+minis.join('')+'</div>':'')].filter(Boolean).map(s=>'<div class="dash-column">'+s+'</div>').join('')+'</div>':
+ [now+scenes,lighting,climate+extras+playback].filter(Boolean).map(s=>'<div class="dash-column">'+s+'</div>').join('')+'</div>':
  card('Casa desconectada','<p>'+esc(panel.msg||'Nenhuma casa vinculada a esta conta.')+'</p>');
  shell.innerHTML='<header class="top"><h1 class="private-wordmark">VinciPrivateOnes</h1></header><nav class="nav" aria-label="Painel da casa">'+
- rail('home','Casa')+rail('rooms','Ambientes')+rail('refresh','Atualizar')+rail('settings','Ajustes')+
+ rail('home','Casa')+rail('rooms','Salas')+rail('refresh','Atualizar')+rail('settings','Ajustes')+
  '<div class="rail-shortcuts" role="group" aria-label="Cenas favoritas">'+(panel.atalhos||[]).map(x=>btn(x.nome,'scene',x.id,{glyph:sceneIcon(x.nome),selected:selectedScene===x.id,css:'rail-item'})).join('')+'</div>'+rail('logout','Sair')+'</nav>'+
  '<p class="real-status" role="status">'+esc(notice)+'</p><main>'+content+'</main>';
  shell.querySelector('.nav').scrollTop=scroll;
