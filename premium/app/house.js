@@ -11,7 +11,7 @@ function showError(message){status.textContent=message+' ';const retry=document.
 let panel,currentRoom='',currentView='home',notice='',busy=false;
 const railSymbols={home:'⌂',rooms:'▦',refresh:'↻',settings:'⚙',logout:'⇥',scene:'◇'};
 function rail(key,title,id=''){
- return '<button type="button" data-kind="'+key+'" data-id="'+esc(id)+'" aria-label="'+esc(title)+'" '+(currentView===key?'aria-current="true"':'')+'><span aria-hidden="true" style="font-size:16px">'+railSymbols[key]+'</span><span class="real-rail-title">'+esc(title)+'</span></button>';
+ return '<button type="button" data-kind="'+key+'" data-id="'+esc(id)+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" '+(currentView===key?'aria-current="true"':'')+'><span aria-hidden="true" style="font-size:16px">'+railSymbols[key]+'</span><span class="real-rail-title">'+esc(title)+'</span></button>';
 }
 function render(){
  const scroll=shell.querySelector('.nav')?.scrollTop||0;
@@ -38,7 +38,7 @@ function render(){
  main.conectado?'<div class="pill-row real-rooms" id="real-rooms" role="group" aria-label="Ambientes">'+roomButtons+'</div><div class="real-layout">'+
  (sceneButtons?'<article class="card"><h2>Cenas</h2><div class="real-scenes">'+sceneButtons+'</div></article>':'')+
  categories+'</div>':'<article class="card"><h2>Casa desconectada</h2><p>'+esc(main.msg||'Nenhuma casa vinculada a esta conta.')+'</p></article>';
- shell.innerHTML='<header class="top"><div class="identity"><div><h1 class="private-wordmark"><small>vinci</small>PrivateClients</h1><p class="real-greeting">'+esc(main.saudacao||'')+'</p><p class="small">'+esc([main.casa,main.resumo].filter(Boolean).join(' · '))+'</p></div></div></header>'+
+ shell.innerHTML='<header class="top"><div class="identity"><div><h1 class="private-wordmark">VinciPrivateOnes</h1><p class="real-greeting">'+esc(main.saudacao||'')+'</p><p class="small">'+esc([main.casa,main.resumo].filter(Boolean).join(' · '))+'</p></div></div></header>'+
  '<nav class="nav" aria-label="Painel da casa">'+rail('home','Casa')+rail('rooms','Ambientes')+rail('refresh','Atualizar')+rail('settings','Ajustes')+
  '<div class="rail-shortcuts" role="group" aria-label="Cenas favoritas">'+(main.atalhos||[]).map(s=>rail('scene',s.nome,s.id)).join('')+'</div>'+rail('logout','Sair')+'</nav>'+
  '<p class="real-status" role="status">'+esc(notice)+'</p><main>'+content+'</main>';

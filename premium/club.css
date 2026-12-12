@@ -16,4 +16,4 @@ button:disabled{opacity:.65}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 #status:empty{display:none}
 
-.private-wordmark{white-space:nowrap;display:inline-flex;align-items:baseline;font-weight:850;letter-spacing:-.055em;color:#f2f4f7;font-size:clamp(25px,5vw,37px);line-height:1.1;margin:0 0 5px}.private-wordmark small{font-size:.44em;letter-spacing:-.035em;color:inherit}.real-greeting{font-weight:650;margin:4px 0 2px}
+.private-wordmark{display:block;white-space:nowrap;font:400 clamp(23px,7vw,34px)/1.15 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;color:#f2f4f7;margin:0 0 5px}.real-greeting{font-weight:650;margin:4px 0 2px}
