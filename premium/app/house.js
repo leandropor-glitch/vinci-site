@@ -110,7 +110,7 @@ function render(){
  const rooms=['',...(panel.ambientes||[])].map(r=>btn(r? r.toLocaleLowerCase('pt-BR').replace(/^./u,x=>x.toLocaleUpperCase('pt-BR')):'Todos','room',r,{selected:r===room})).join('');
  const content=view==='settings'?card('Conectar sua casa','<p>'+esc(panel.casa?'Casa vinculada pelo Felyx: '+panel.casa:'Nenhuma casa vinculada a esta conta.')+'</p>'):
  panel.conectado?'<div class="pill-row real-rooms" id="real-rooms" aria-label="Ambientes">'+rooms+'</div><div class="dashboard-grid">'+
- [now+scenes,lighting,climate+extras+playback].filter(Boolean).map(s=>'<div class="dash-column">'+s+'</div>').join('')+'</div>':
+ [[now+scenes,'overview'],[lighting,'lights'],[climate+extras+playback,'devices']].filter(([cards])=>cards).map(([cards,key])=>'<div class="dash-column dash-column-'+key+'">'+cards+'</div>').join('')+'</div>':
  card('Casa desconectada','<p>'+esc(panel.msg||'Nenhuma casa vinculada a esta conta.')+'</p>');
  shell.innerHTML='<header class="top"><h1 class="private-wordmark">VinciPrivateOnes</h1></header><nav class="nav" aria-label="Painel da casa">'+
  rail('home','Casa')+rail('rooms','Salas')+rail('refresh','Atualizar')+rail('settings','Ajustes')+
