@@ -194,6 +194,49 @@ button[aria-pressed=true],button[aria-selected=true],.primary,.nav button[aria-c
 
 .private-wordmark{display:block;white-space:nowrap;font:400 clamp(23px,7vw,34px)/1.15 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;color:#f2f4f7;margin:0 0 5px}.real-greeting{font-weight:650;margin:4px 0 2px}
 .nav .rail-shortcuts button{height:43px;gap:3px}.nav .rail-shortcuts .real-rail-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;overflow-wrap:anywhere;line-height:1.1}
+
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.dash-column{display:grid;gap:12px;min-width:0}
+.dashboard-grid .card{padding:clamp(10px,1.4vw,16px);min-width:0}
+.dashboard-grid h2{margin-bottom:10px}
+.overview{min-height:170px;background:radial-gradient(ellipse at top right,#213f66,transparent 70%),linear-gradient(145deg,#0F1A2E,#132340)}
+.now-greeting{font-size:clamp(16px,2vw,23px);font-weight:720;margin-bottom:3px}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr));gap:6px}
+.now-grid{margin-top:12px}
+.scene-tile{display:grid;place-items:center;align-content:center;gap:5px;min-height:54px;padding:6px;font-size:11px;line-height:1.15;overflow-wrap:anywhere}
+.layout-icon{display:inline-block;flex:none;width:18px;height:18px;font:700 16px/18px system-ui}
+.all-scenes{width:100%;margin-top:10px}
+.device-stack{display:grid;gap:6px}
+.light-stack{max-height:310px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.device-pill{width:100%;text-align:left;padding:5px 10px;min-height:37px;border-radius:999px;overflow-wrap:anywhere}
+.dimmer .light{margin:0}
+.dimmer input{touch-action:none;z-index:2}
+.device-last{display:block;padding:3px 8px;font-size:10px}
+.air-tabs{margin-bottom:9px}
+.air-tabs button{white-space:normal}
+.air-unit h3{margin:3px 0 6px;font-size:14px}
+.air-display{position:relative;width:100px;height:66px;margin:10px auto 4px}
+.air-display svg{width:100%;height:100%}
+.air-display strong{position:absolute;inset:29px 0 0;text-align:center;font-size:22px}
+.air-unit .pill-row{justify-content:center}
+.air-unit .device-pill{width:auto}
+.small-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:7px}
+.small-card strong,.small-card small{display:block;overflow-wrap:anywhere}
+.small-card .layout-icon{color:var(--accent)}
+.nav .rail-item{gap:3px}
+.nav .rail-shortcuts .rail-item{height:auto;min-height:42px;padding:4px 1px}
+.nav .rail-item span:last-child{display:block;text-align:center;line-height:1.08;overflow-wrap:break-word;width:100%;font-size:8px}
+.layout-dialog{color:var(--text);background:#132340;border:1px solid var(--line);width:min(94vw,660px);max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
+.layout-dialog::backdrop{background:#070b14b8}
+.dialog-title,.dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dialog-title button,.dialog-actions button{padding:0 12px}
+.dialog-actions{justify-content:flex-end;margin-top:14px}
+.scene-search{display:grid;gap:6px;margin:10px 0}
+.scene-search input{font-size:16px;width:100%;padding:8px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.all-scene-groups h3{margin:12px 0 6px;font-size:13px}
+@media(min-width:980px) and (orientation:landscape){.dashboard-grid{min-height:calc(100dvh - 112px);align-items:stretch}.dash-column{grid-auto-rows:minmax(min-content,1fr);align-content:stretch}}
+@media(max-width:979px),(orientation:portrait){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dashboard-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
