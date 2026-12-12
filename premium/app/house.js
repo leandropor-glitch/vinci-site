@@ -61,7 +61,13 @@ function dimmer(x){
  return '<div class="dimmer"><div class="light" style="--level:'+fill+'%"><span class="light-text" aria-hidden="true">'+layer+'</span><span class="light-text filled" aria-hidden="true">'+layer+'</span><input data-dim="'+esc(x.id)+'" type="range" min="0" max="100" value="'+fill+'" aria-label="'+esc('Nível de '+x.nome)+'" '+(level==null?'aria-valuetext="0%, posição inicial neutra"':'')+'></div>'+lastText(x.id)+'</div>';
 }
 function lightControls(xs){
- return xs.map(x=>can(x,'nivel')&&!protectedItem(x)?dimmer(x):'<div>'+power(x)+lastText(x.id)+'</div>').join('');
+ return xs.map(x=>{
+  if(can(x,'nivel')&&!protectedItem(x))return dimmer(x);
+  if(!can(x,'ligar'))return '';
+  const state=current(x).estado, active=state==='on';
+  const label=active?'Ligada':state==='off'?'Desligada':'';
+  return '<div><button type="button" class="light-switch" data-kind="power" data-id="'+esc(x.id)+'" data-value="'+(active?'off':'on')+'" aria-pressed="'+active+'" aria-label="'+esc((active?'Desligar ':'Ligar ')+x.nome)+'"><span>'+esc(x.nome)+'</span><span>'+label+'</span></button>'+lastText(x.id)+'</div>';
+ }).join('');
 }
 function deviceTile(x){
  const state=current(x).estado, value=state==='on'?'off':'on';
@@ -89,15 +95,15 @@ function render(){
  const lights=forRoom([...allowed('luzes'),...otherGroups.filter(isLight)],Infinity), air=forRoom(allowed('clima').filter(x=>x.tipo==='ar'),12), media=forRoom(allowed('midia'),12);
  const others=forRoom(otherGroups.filter(x=>!isLight(x)&&can(x,'ligar')),Infinity);
  const currentScenes=forRoom(all,all.length), mediaScenes=media.length?currentScenes.filter(isMedia):[];
- const displayScenes=currentScenes.filter(x=>!mediaScenes.includes(x)).slice(0,8);
+ const displayScenes=currentScenes.filter(x=>!mediaScenes.includes(x)).slice(0,12);
  const top=(room?currentScenes:panel.atalhos||[]).slice(0,4);
  const rail=(key,title)=>btn(title,key,'',{glyph:key,css:'rail-item',selected:key===view});
  const nowItems=items.filter(x=>!room||norm(x.ambiente)===norm(room)).map(current);
  const on=nowItems.filter(x=>x.estado==='on').length;
  const summary=[panel.casa,room||'',on?on+' ligado'+(on>1?'s':''):'',nowItems.length+' aparelho'+(nowItems.length!==1?'s':'')].filter(Boolean).join(' · ');
  const now=card('Agora','<p class="now-greeting">'+esc(panel.saudacao||'')+'</p><p class="small">'+esc(summary)+'</p>'+(top.length?'<div class="scene-grid now-grid">'+top.map(sceneButton).join('')+'</div>':''),'overview');
- const scenes=card('Cenas',all.length?'<div class="scene-grid">'+displayScenes.map(sceneButton).join('')+'</div>'+btn('Todas as cenas ('+all.length+')','all-scenes','',{css:'all-scenes'}):'');
- const lighting=card('Luzes',lights.length?'<div class="device-stack light-stack" data-preserve-scroll="luzes">'+lightControls(lights)+'</div>':'');
+ const scenes=card('Cenas',all.length?'<div class="scene-grid">'+displayScenes.map(sceneButton).join('')+'</div>'+btn('Todas as cenas ('+all.length+')','all-scenes','',{css:'all-scenes'}):'','featured-scenes');
+ const lighting=card('Luzes',lights.length?'<div class="device-stack light-stack" data-preserve-scroll="luzes">'+lightControls(lights)+'</div>':'','lighting-card');
  const climate=card('Ar-condicionado',cooling(air));
  const playback=card('Mídia',media.length?'<div class="device-stack">'+media.map(x=>power(x)+lastText(x.id)).join('')+'</div>'+(mediaScenes.length?'<div class="scene-grid">'+mediaScenes.slice(0,8).map(sceneButton).join('')+'</div>':''):'');
  const extras=card('Aparelhos',others.length?'<div class="device-grid light-stack" data-preserve-scroll="aparelhos">'+others.map(deviceTile).join('')+'</div>':'');
