@@ -202,7 +202,7 @@ button[aria-pressed=true],button[aria-selected=true],.primary,.nav button[aria-c
 .overview{min-height:170px;background:radial-gradient(ellipse at top right,#213f66,transparent 70%),linear-gradient(145deg,#0F1A2E,#132340)}
 .now-greeting{font-size:clamp(16px,2vw,23px);font-weight:720;margin-bottom:3px}
 .scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr));gap:6px}
-.now-grid{margin-top:12px}
+.now-grid{margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .scene-tile{display:grid;place-items:center;align-content:center;gap:5px;min-height:54px;padding:6px;font-size:11px;line-height:1.15;overflow-wrap:anywhere}
 .layout-icon{display:inline-block;flex:none;width:18px;height:18px;font:700 16px/18px system-ui}
 .all-scenes{width:100%;margin-top:10px}
@@ -223,7 +223,7 @@ button[aria-pressed=true],button[aria-selected=true],.primary,.nav button[aria-c
 .small-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:7px}
 .small-card strong,.small-card small{display:block;overflow-wrap:anywhere}
 .small-card .layout-icon{color:var(--accent)}
-.nav .rail-item{gap:3px}
+.nav .rail-item{gap:3px}.nav .rail-item[aria-pressed=true]{color:var(--bg)}
 .nav .rail-shortcuts .rail-item{height:auto;min-height:42px;padding:4px 1px}
 .nav .rail-item span:last-child{display:block;text-align:center;line-height:1.08;overflow-wrap:break-word;width:100%;font-size:8px}
 .layout-dialog{color:var(--text);background:#132340;border:1px solid var(--line);width:min(94vw,660px);max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
@@ -234,7 +234,7 @@ button[aria-pressed=true],button[aria-selected=true],.primary,.nav button[aria-c
 .scene-search{display:grid;gap:6px;margin:10px 0}
 .scene-search input{font-size:16px;width:100%;padding:8px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 .all-scene-groups h3{margin:12px 0 6px;font-size:13px}
-@media(min-width:980px) and (orientation:landscape){.dashboard-grid{min-height:calc(100dvh - 112px);align-items:stretch}.dash-column{grid-auto-rows:minmax(min-content,1fr);align-content:stretch}}
+@media(min-width:980px) and (orientation:landscape){.dashboard-grid{min-height:calc(100dvh - 112px);align-items:stretch}.dash-column{grid-template-rows:auto 1fr;align-content:start}.dash-column>.small-cards{align-self:start}.overview{min-height:182px}}
 @media(max-width:979px),(orientation:portrait){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.dashboard-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
