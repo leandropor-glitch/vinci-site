@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<meta name="description" content="Controle cenas, câmeras simuladas, luzes e mídia no DashVinci.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/club/manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<title>DashVinci</title>
+<style>
+:root{color-scheme:dark;--bg:#070B14;--card:#171B22;--surface:#222534;--line:#303345;--text:#F2F4F7;--muted:#8A93A3;--accent:#E0FF00;--amber:#1E3A5F;--radius:16px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 35% -25%,#1E3A5F 0,transparent 52%),var(--bg);min-height:100dvh}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:10px;min-height:36px;transition:background .18s,color .18s,transform .18s}button:hover{background:#1E3A5F}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true],button[aria-selected=true],.primary{background:var(--accent);border-color:transparent;color:#1E3A5F;font-weight:700}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.05em}h2{font-size:15px;font-weight:650;letter-spacing:-.015em}.small,small{font-size:11px;color:var(--muted);line-height:1.4}.shell{max-width:1300px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 13px;border-bottom:1px solid var(--line);margin-bottom:12px}.identity{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#1E3A5F;color:var(--accent)}.status{text-align:right;font-variant-numeric:tabular-nums}.status strong{font-size:13px}.status p{color:var(--accent)}.nav{display:flex;gap:5px;margin:0 0 12px}.nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;background:transparent;border-color:transparent}.nav button[aria-current=true]{background:#1E3A5F;color:var(--accent);border-color:#1E3A5F}.icon{width:17px;height:17px;vertical-align:middle;flex-shrink:0}.layout{display:grid;grid-template-columns:1.16fr 1fr 1fr;align-items:start;gap:10px}.col{display:grid;align-content:start;gap:9px;min-width:0}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px;min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:8px}.heading p{margin-top:2px}.badge{font-size:10px;color:var(--accent);border-radius:6px;padding:4px 6px;background:#1E3A5F;white-space:nowrap}.camera{padding:0;overflow:hidden}.feed,.preview{position:relative;overflow:hidden;background:#1E3A5F}.feed{aspect-ratio:16/9;display:grid;place-items:center;isolation:isolate}.feed:before,.preview:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 19px,#1E3A5F 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,#1E3A5F 19px 20px);mask-image:linear-gradient(to bottom,transparent,#000)}.feed svg.room{width:80%;height:84%;z-index:-1;opacity:.68}.feed-meta{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px}.feed-meta span{font-size:10px;border-radius:5px;background:#11121bdf;padding:5px 7px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#1E3A5F;margin-right:4px;animation:pulse 1.8s infinite}.feed.off .dot{background:#1E3A5F;animation:none}.feed.off svg.room{opacity:.18}@keyframes pulse{50%{opacity:.35}}.camera-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;gap:5px}.camera-bar strong{font-size:12px}.row{display:flex;align-items:center;gap:5px}.icon-btn{min-width:35px;padding:0;display:inline-grid;place-items:center}.scenes,.camera-grid,.apps,.stats{display:grid;gap:5px}.scenes{grid-template-columns:repeat(4,minmax(0,1fr))}.scene{padding:5px 1px;display:grid;place-items:center;gap:3px;font-size:10px;line-height:1.1;min-height:43px}.scene svg{width:15px;height:15px}.scene.flash{background:var(--accent);color:#070B14}.camera-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cam-tile{text-align:left;overflow:hidden;padding:0 4px 5px;font-size:10px;min-width:0}.cam-tile strong{display:block;margin:3px 0 0}.cam-tile small{font-size:8px;color:inherit;display:block}.preview{height:32px;margin:0 -4px;display:grid;place-items:center;color:#1E3A5F}.preview:after{content:'';width:23px;height:14px;border:1px solid #1E3A5F;transform:skew(-18deg);border-radius:3px}.cam-tile:nth-child(2) .preview{background:#1E3A5F}.cam-tile:nth-child(3) .preview{background:#1E3A5F}.door{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;padding:6px 0 0}.door button{min-height:30px;padding:0 8px;font-size:10px}.switch{min-width:34px;min-height:20px;height:20px;border-radius:20px;position:relative;background:#1E3A5F}.switch:before{content:'';display:block;position:absolute;top:3px;left:3px;width:12px;height:12px;background:white;border-radius:50%;transition:transform .18s}.switch[aria-checked=true]{background:#1E3A5F;border-color:#1E3A5F}.switch[aria-checked=true]:before{transform:translateX(14px)}.light{position:relative;height:29px;margin:4px 0;background:var(--surface);border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:11px;font-weight:600;isolation:isolate}.light:before{content:'';position:absolute;inset:0 auto 0 0;width:var(--level);background:#1E3A5F;border-right:2px solid var(--amber);z-index:-1}.light input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}.light:focus-within{outline:2px solid var(--accent)}.light span{pointer-events:none}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mini{padding:8px;min-height:73px}.mini .row{justify-content:space-between;color:var(--accent);margin-bottom:5px}.mini strong{font-size:11px;display:block}.mini small{font-size:9px;white-space:nowrap}.player-inner{display:flex;gap:8px}.cover{width:58px;aspect-ratio:1;border-radius:8px;background:radial-gradient(circle at 68% 27%,#1E3A5F 0 9%,transparent 10%),repeating-linear-gradient(150deg,#1E3A5F 0 6px,#1E3A5F 6px 16px,#1E3A5F 16px 22px);flex-shrink:0}.player-info{flex:1;min-width:0}.player-info strong{display:block;font-size:12px}.track-progress{width:100%;accent-color:var(--accent);height:9px;margin:4px 0}.transport{display:flex;gap:5px;justify-content:center;align-items:center;margin-top:6px}.transport button{min-height:31px;min-width:34px;padding:0 6px;font-size:10px}.play{background:#1E3A5F;color:#1E3A5F;border-color:transparent}.pill-row{display:flex;flex-wrap:wrap;gap:4px}.pill-row button{font-size:10px;min-height:29px;padding:0 7px}.apps{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px}.apps button{min-height:35px;text-align:left;padding:3px 6px;font-size:10px}.apps small{display:block;font-size:8px;letter-spacing:.06em;text-transform:uppercase}.telemetry{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}.climate-body{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px}.dial{position:relative;display:grid;place-items:center;width:76px;height:52px;margin:auto;font-size:24px;font-weight:650;letter-spacing:-.06em}.dial svg{position:absolute;width:76px;inset:0}.dial span{padding-top:12px}.climate-controls{display:flex;gap:4px;flex-wrap:wrap}.climate-controls button{min-height:29px;padding:0 7px;font-size:11px}.room-switch{display:flex;align-items:center;gap:5px;margin:0 0 9px}.room-switch button{min-height:28px;min-width:29px}.room-switch strong{font-size:12px}.room-switch span{margin-left:auto}.sheet[hidden]{display:none}.sheet{position:fixed;z-index:10;inset:0;background:#1E3A5F;display:grid;place-items:end center;padding:16px}.sheet-body{background:#1E3A5F;border:1px solid #1E3A5F;border-radius:18px;padding:18px;max-width:410px;width:100%;box-shadow:0 24px 90px #0009}.sheet-heading{display:flex;justify-content:space-between;margin-bottom:10px}.volume{font-size:48px;font-weight:650;letter-spacing:-.08em;color:var(--amber)}.sheet input{width:100%;accent-color:var(--amber);margin:10px 0 14px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.quick button{min-height:38px}.event{height:24px;color:var(--accent);font-size:11px;display:flex;align-items:center}.mobile-only{display:none}.overlay-feed{position:fixed;inset:10vh 6vw;z-index:9;aspect-ratio:auto!important;border-radius:16px;border:2px solid var(--accent)}.overlay-feed .feed-meta{top:16px;left:16px;right:16px}.overlay-feed .feed-close{display:inline-grid}.feed-close{display:none}.panel-flash{outline:2px solid var(--accent);outline-offset:2px}.empty{padding:8px}.tint{color:var(--amber)}
+@media(max-width:699px){.shell{padding:13px 12px calc(67px + env(safe-area-inset-bottom))}.top{margin-bottom:9px;padding-bottom:9px}.layout{display:grid;grid-template-columns:1fr;gap:8px}.col{display:contents}.layout>.col>.card,.layout>.col>.stats{grid-column:1}.camera{order:1}.scenes-card{order:2}.lights{order:3}.stats{order:4}.player{order:5}.camera-panel{order:6}.climate{order:7}.tv{order:8}.feed{aspect-ratio:16/9}.desktop-only{display:none}.mobile-only{display:block}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#1E3A5F;gap:2px;border-top:1px solid var(--line);margin:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.nav button{display:grid;gap:2px;padding:4px 2px;font-size:9px;min-height:42px}.nav .icon{margin:auto}.event{position:fixed;bottom:calc(57px + env(safe-area-inset-bottom));left:12px;background:#1E3A5F;border-radius:7px;padding:0 8px;z-index:6}.event:empty{display:none}.sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(min-width:700px) and (max-width:849px){.mini .row{flex-wrap:wrap}.mini small{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+
+/* Azul profundo com um único destaque para estados interativos. */
+:root{--bg:#070B14;--card:#0F1A2E;--surface:#162945;--line:#1E3A5F;--muted:#8FA3BF;--amber:var(--accent)}
+html,body{overscroll-behavior:none;touch-action:manipulation}
+body{background:linear-gradient(148deg,#070B14,#0B1426);background-attachment:fixed}
+input,select,textarea{font-size:16px}
+button,input{touch-action:manipulation}
+button:hover{background:#203B5E}
+button[aria-pressed=true],button[aria-selected=true],.primary,.nav button[aria-current=true]{background:var(--accent);color:var(--bg);border-color:transparent}
+.shell{position:relative;max-width:none;min-height:100dvh;padding:clamp(10px,1.5vw,18px) calc(78px + env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+.top{padding-bottom:8px;margin-bottom:8px}
+.mark{background:var(--accent);color:var(--bg);font-size:15px;font-weight:850}
+.top .status{display:none}
+.room-switch button,.pill-row button,.climate-controls button{border-radius:999px;padding:0 10px}
+.room-switch button{min-height:34px;font-size:12px}
+.nav{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));bottom:max(10px,env(safe-area-inset-bottom));left:auto;right:max(10px,env(safe-area-inset-right));width:56px;margin:0;padding:7px 4px;display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1px solid var(--line);border-radius:16px;background:#0F1A2E;overflow-y:auto}
+.nav button{flex:none;display:flex;min-height:46px;padding:3px 1px;flex-direction:column;justify-content:center;align-items:center;gap:2px;color:#DCE8FA;font-size:9px}
+.nav button:last-child{margin-top:auto}
+.nav time,.rail-wifi{display:block;text-align:center;font:650 11px/1.3 system-ui;color:#DCE8FA}
+.rail-wifi{margin-bottom:3px;color:var(--accent)}
+.layout{align-items:stretch;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr) minmax(0,1fr)}
+.col{align-content:stretch;grid-auto-rows:auto}
+.card,.sheet-body{border-color:var(--line);background:linear-gradient(145deg,#0F1A2E,#132340)}
+.mini .row,.volume{color:var(--accent)}
+.switch{background:#263B57;border-color:#315071}
+.switch[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked=true]:before{background:var(--bg)}
+.light{height:37px;margin:5px 0;background:#192D4B;border-radius:999px}
+.light:before{background:var(--accent);border:0}
+.light input{touch-action:manipulation}
+.feed,.preview,.cam-tile:nth-child(n) .preview{background:radial-gradient(ellipse at 65% 30%,#3B5D87 0,transparent 53%),linear-gradient(146deg,#1E3A5F,#0B1426)}
+.feed-garage{background-position:40px 0}
+.feed-loft,.feed-bedroom{background-position:-40px 0}
+.feed:before{background:repeating-linear-gradient(0deg,transparent 0 3px,#93BEFF15 3px 4px);mask-image:none;opacity:.55}
+.feed.off{filter:saturate(.18)}
+.feed-meta span,.camera-bar .icon-btn,.badge{background:#0B1426;color:#E5EFFF;border-color:var(--line)}
+.dot{background:var(--accent)}
+.camera{position:relative}
+.camera-bar{position:absolute;bottom:7px;right:7px;padding:0;background:transparent}
+.camera-bar strong{display:none}
+.camera-bar .icon-btn[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:transparent}
+.cam-tile[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:transparent}
+.preview{color:#D9E8FA}
+.preview:after{display:none}
+.cover{background:radial-gradient(circle at 65% 28%,#6484AC 0 11%,transparent 12%),repeating-linear-gradient(150deg,#1E3A5F 0 7px,#294568 7px 16px,#132340 16px 23px)}
+.play{background:#DCE8FA;color:var(--bg)}
+.track-progress,.sheet input{accent-color:var(--accent)}
+.apps button[aria-pressed=true] small{color:inherit}
+.sheet{background:#070B14B8;max-height:100dvh;overflow:auto}
+.event{position:static;background:none;margin:3px 0 0;height:auto;min-height:0}
+.event:empty{display:none}
+@media(max-width:699px){
+ .shell{padding-right:calc(62px + env(safe-area-inset-right))}
+ .nav{right:max(6px,env(safe-area-inset-right));width:48px;padding-inline:3px}
+ .nav button{min-height:42px;font-size:8px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .feed{aspect-ratio:16/10}
+ .top h1{font-size:23px}
+ .mark{width:30px;height:30px}
+ .camera-bar .icon-btn{min-height:34px;min-width:32px}
+}
+@media(min-width:700px) and (orientation:portrait){
+ .layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:calc(100dvh - 130px)}
+ .layout>.col:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .stats{grid-template-columns:minmax(0,1fr)}
+ .card{padding:14px}
+ .camera{padding:0}
+ .feed{min-height:180px}
+ .scene{min-height:55px}
+}
+@media(min-width:980px) and (orientation:landscape){
+ .layout{min-height:calc(100dvh - 133px);gap:12px}
+ .col{gap:12px}
+ .camera .feed{width:100%;height:100%;min-height:166px;aspect-ratio:auto}
+ .scene{min-height:54px}
+ .card:not(.camera){padding:13px}
+}
+@media(max-height:490px){
+ .shell{padding-top:8px}
+ .nav{gap:3px}
+ .nav button{min-height:35px}
+ .top{margin-bottom:5px;padding-bottom:5px}
+ .room-switch{margin-bottom:6px}
+ .room-switch button{min-height:27px}
+ .layout{gap:7px}
+ .col{gap:6px}
+ .card:not(.camera){padding:7px}
+ .light{height:28px}
+ .transport{flex-wrap:wrap}
+ .mini small{white-space:normal}
+}
+
+@media(min-width:700px) and (orientation:portrait){
+ .layout{min-height:0;align-items:start}
+ .col{align-content:start}
+ .layout>.col:last-child{display:grid;grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mini{min-height:0}
+}
+@media(min-width:700px) and (max-height:490px){
+ .scene span{white-space:nowrap;font-size:9px}
+ .tv .pill-row[aria-label="Ambiente da TV"]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain;padding-bottom:3px}
+ .tv .pill-row[aria-label="Ambiente da TV"] button{flex:none;white-space:nowrap}
+}
+.gate-dialog{color:var(--text);width:min(360px,calc(100% - 32px));margin:auto}
+.gate-dialog::backdrop{background:#070B14B8}
+.gate-dialog p{margin:10px 0 16px}
+.gate-actions{display:flex;justify-content:flex-end;gap:8px}
+.gate-actions button{padding:0 12px}
+
+.connections{display:grid;gap:12px}
+.connection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;align-items:start}
+.connection-card summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px;min-height:44px;list-style:none}
+.connection-card summary::-webkit-details-marker{display:none}
+.connection-card summary .icon{margin-right:5px}
+.connection-card[open]{border-color:var(--accent)}
+.connection-status{padding:4px 8px;border-radius:999px;background:#1E3A5F;color:var(--text);font-size:10px;text-align:center}
+.connection-status.on{background:var(--accent);color:var(--bg)}
+.connection-form{display:grid;gap:9px;margin-top:8px}
+.connection-form input{display:block;width:100%;margin-top:4px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:8px}
+.connection-form label{font-size:12px}
+.connection-form button,.connections button{padding:0 10px}
+.connection-result{min-height:15px}
+.connection-result:empty{display:none}
+
+.hub-first{border-color:var(--accent);padding:16px}
+.hub-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin-top:13px}
+.hub-buttons button{border-radius:999px;min-height:42px}
+.hub-radios .connection-status{border:1px solid var(--line)}
+.hub-pair:not(:empty){display:grid;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.hub-pair form,.hub-pair label{display:grid;gap:6px}
+.hub-pair form{gap:10px;max-width:380px}
+.hub-pair input,.hub-pair select{width:100%;min-height:42px;background:var(--bg);color:var(--text);padding:8px;border:1px solid var(--line);border-radius:10px}
+.import-list{display:grid;gap:8px;padding:8px 0}
+.import-list div{display:flex;justify-content:space-between;gap:8px;padding:8px;border:1px solid var(--line);border-radius:10px}
+
+/* Texto alinhado em duas camadas que compartilham o limite exato da barra. */
+.light .light-text{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 9px;color:#fff;background:none;pointer-events:none}
+.light .light-text span{position:static;transform:none;background:none;color:inherit;padding:0;border-radius:0;white-space:nowrap}
+.light .light-text.filled{color:#000;clip-path:inset(0 calc(100% - var(--level)) 0 0)}
+.stats{align-items:stretch}
+.mini{display:grid;grid-template-rows:26px minmax(2.4em,auto) 1fr;align-content:start}
+.mini .row{height:26px;flex-wrap:nowrap;margin:0;gap:2px;padding-bottom:3px}
+.mini .row .icon{width:17px;height:17px}
+.mini .row .switch{flex:none}
+.mini strong{line-height:1.15}
+.mini small{align-self:start;white-space:normal}
+.nav .rail-shortcuts{display:grid;gap:3px;border-block:1px solid var(--line);padding-block:4px}
+.nav .rail-shortcuts button{width:100%;min-height:36px;margin:0;font-size:8px}
+.nav .rail-shortcuts .icon{width:15px;height:15px}
+.nav .rail-shortcuts button span{line-height:1.05;text-align:center}
+.nav .rail-shortcuts button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.nav{overscroll-behavior:none;scrollbar-width:thin;scrollbar-color:#456287 transparent}
+.nav>.rail-alert{margin-top:auto}
+@media(max-height:490px){
+ .nav .rail-shortcuts{gap:2px}
+ .nav .rail-shortcuts button{min-height:33px}
+}
+[hidden]{display:none!important}#club-check{padding:24px}.rail-alert{margin-top:auto}</style>
+</head>
+<body>
+<section id="club-check" role="status">Verificando sua sessão…</section><div class="shell" id="shell" hidden></div>
+<div class="sheet" id="sheet" hidden></div>
+<dialog class="sheet-body gate-dialog" id="gate-confirm" aria-labelledby="gate-title">
+ <h2 id="gate-title">Confirmar abertura</h2>
+ <p id="gate-detail"></p>
+ <form method="dialog" class="gate-actions">
+  <button value="cancelar" autofocus>Cancelar</button>
+  <button value="abrir" class="primary">Confirmar abertura</button>
+ </form>
+</dialog>
+<script src="/club/auth.js"></script>
+<script>
+'use strict';
+(async()=>{
+const session=club.get();
+if(!session){location.replace('/club/');return;}
+try{
+ const access=await club.call('sessao',{sessao:session});
+ if(access.http===401){club.set(null);location.replace('/club/');return;}
+ if(!access.ok)throw Error();
+}catch{
+ const status=document.querySelector('#club-check');
+ status.textContent='Não foi possível verificar sua sessão. ';
+ const retry=document.createElement('button');retry.textContent='Tentar novamente';retry.onclick=()=>location.reload();status.append(retry);
+ return;
+}
+document.querySelector('#club-check').remove();
+document.querySelector('#shell').hidden=false;
+
+const paths={
+ home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',camera:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/>',tv:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8"/>',zap:'<path d="m13 2-9 12h7l-1 8 10-12h-8z"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 5-2 6-2 8h16c0-2-2-3-2-8M10 20h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',door:'<path d="M5 21h14M7 21V4h10v17m-4-8h.1"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m10 0h4M3 15h4m10 0h4"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',record:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3"/>',max:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',power:'<path d="M12 2v9M6 5a8 8 0 1 0 12 0"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',speaker:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',temp:'<path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0z"/><path d="M12 10v5"/>',heart:'<path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/>',play:'<path fill="currentColor" d="m9 5 11 7-11 7z"/>',pause:'<path d="M9 5v14m6-14v14"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',wifi:'<path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0m-3 4h.01"/>',settings:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>'};
+const icon=n=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[n]+'</svg>';
+const sceneDefs=[['Morning','Bom dia','sun'],['Away','Estou saindo','door'],['Movie','Cinema','film'],['Sleep','Boa noite','moon']];
+const cameras=['Studio','Garage','Loft'];
+const rooms=['Estúdio','Quarto'];
+const roomLabel={Studio:'Estúdio',Garage:'Garagem',Loft:'Loft',Office:'Escritório',Bedroom:'Quarto',Gym:'Academia',Desk:'Escritório',Off:'Desligada'};
+const services=[['TV ao vivo','YouTube TV'],['Filmes','Netflix'],['Filmes','Prime Video'],['Séries','HBO Max'],['Esportes','Peacock'],['Séries','Hulu']];
+const defaults={room:0,lights:[80,60,0],bedroom:80,warm:true,temp:24,fan:1,climate:true,locked:true,speaker:true,volume:40,tvVolume:24,play:false,tvPlay:false,liked:false,progress:100,tvProgress:0,track:0,tv:true,tvRoom:'Desk',source:'YouTube TV',camera:0,camOn:true,mic:true,record:false,doors:[false,false],scene:null};
+let state=structuredClone(defaults);
+try{state={...state,...JSON.parse(localStorage.getItem('studio-control-v1')||'{}')};}catch{}
+if(state.temp>35)state.temp=Math.round((state.temp-32)*5/9);
+let connectionsOpen=false;
+let focusSection='home',message='',messageTimer,flash=null,flashTimer,sheetMode=null,full=false,returnFocus=null;
+const $=s=>document.querySelector(s);
+const persist=()=>{try{localStorage.setItem('studio-control-v1',JSON.stringify(state));}catch{}};
+const b=(label,action,symbol,extra='')=>'<button type="button" '+extra+' data-action="'+action+'" aria-label="'+label+'">'+(symbol?icon(symbol):label)+'</button>';
+const toggle=(name,key)=>b(name,'toggle:'+key,null,'role="switch" class="switch" aria-checked="'+state[key]+'"').replace('>'+name+'<','><');
+const go=(name,action,symbol,active)=>b(name,action,symbol,'class="icon-btn" '+(active===undefined?'':'aria-pressed="'+active+'"'));
+const heading=(title,sub='',tail='')=>'<div class="heading"><div><h2>'+title+'</h2>'+(sub?'<p class="small">'+sub+'</p>':'')+'</div>'+tail+'</div>';
+const track=()=>state.track===0?['Paper Lanterns','The Quiet Hours']:['Low Tide','Sala'];
+const temp=()=>state.temp+'°';
+const timeZone='America/Sao_Paulo';
+const hourFormat=new Intl.DateTimeFormat('pt-BR',{timeZone,hour:'2-digit',hourCycle:'h23'});
+const greeting=()=>{const hour=Number(hourFormat.format(new Date()));return hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';};
+const lightNames=()=>state.room===1?['Bedroom']:['Studio','Loft','Office'];
+const levels=()=>state.room===1?[state.bedroom]:state.lights;
+const imports=['App da 20 / Tuya','SmartThings','Google','Amazon','APIs de fabricantes'];
+const localProtocols=[['zigbee','Zigbee'],['matter','Matter'],['thread','Thread'],['bluetooth','Bluetooth'],['ip','IP']];
+let pairDemo=null,pairTimer;
+function connectionsView(){
+ return '<section class="connections"><div class="heading"><div><h2>Conectar sua casa</h2><p class="small">Demonstração · pareamento local, sem conta de terceiros.</p></div>'+b('Voltar','nav:home')+'</div>'+
+ '<article class="card hub-first"><div class="heading"><div><h2>Parear no Hub Vinci</h2><p class="small">Hub de demonstração · IP 192.0.2.10</p></div><span class="connection-status on">Simulação</span></div>'+
+ '<div class="pill-row hub-radios" aria-label="Rádios simulados ativos">'+localProtocols.map(([,label])=>'<span class="connection-status">'+label+' ativo</span>').join('')+'</div>'+
+ '<div class="hub-buttons">'+localProtocols.map(([key,label])=>b('Adicionar '+label,'pair:'+key,null,'aria-pressed="'+(pairDemo?.key===key)+'"')).join('')+'</div>'+
+ '<div class="hub-pair" aria-live="polite">'+pairView()+'</div></article>'+
+ '<details class="card connection-card imports-secondary"><summary><strong>Importar de outra plataforma</strong><span class="small">Opcional · expandir</span></summary>'+
+ '<div class="import-list">'+imports.map(label=>'<div><strong>'+label+'</strong><span class="connection-status">Desligado</span></div>').join('')+'</div><p class="small">A importação depende da integração oficial configurada para o projeto.</p></details></section>';
+}
+function pairView(){
+ if(!pairDemo)return '';
+ const {key,step}=pairDemo;
+ if(step==='zigbee')return '<p>Coloque o aparelho em modo de pareamento. Janela de busca: <strong data-pair-seconds>60 s</strong>.</p>'+b('Simular aparelho encontrado','pair-found');
+ if(step==='setup')return '<form data-pair-form="setup"><p>Aparelho encontrado na demonstração.</p><label>Nome<input required name="nome" maxlength="60" placeholder="Luz do estúdio"></label><label>Ambiente<select required name="ambiente"><option value="">Selecione</option><option>Estúdio</option><option>Sala</option><option>Quarto</option><option>Escritório</option></select></label><button class="primary">Salvar aparelho</button></form>';
+ if(step==='done')return '<p role="status">Aparelho adicionado à demonstração.</p>'+b('Remover aparelho','pair-remove');
+ if(step==='expired')return '<p role="status">A busca de 60 s terminou.</p>'+b('Tentar de novo','pair:zigbee');
+ if(key==='bluetooth')return '<p>Deixe o aparelho em modo de pareamento perto do Hub.</p>'+b('Simular busca Bluetooth','pair-found');
+ const network=key==='ip';
+ return '<form data-pair-form="codigo"><label>'+(network?'Endereço IP do aparelho':'Código numérico')+'<input name="codigo" required '+(network?'autocomplete="off"':'inputmode="numeric" pattern="[0-9 -]{11,30}" autocomplete="off"')+'></label>'+
+ (network?'':'<p class="small">A leitura de QR será habilitada na integração com o Hub Vinci.</p>')+
+ '<button class="primary">Simular pareamento</button></form>';
+}
+function updatePair(){
+ const panel=$('.hub-pair');if(panel)panel.innerHTML=pairView();
+ document.querySelectorAll('[data-action^="pair:"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.action==='pair:'+pairDemo?.key)));
+ if(pairDemo?.step==='done'&&panel)panel.querySelector('[role=status]').textContent=pairDemo.nome+' adicionado em '+pairDemo.ambiente+' na demonstração.';
+}
+function openPair(key){
+ clearInterval(pairTimer);
+ pairDemo={key,step:key==='zigbee'?'zigbee':'entrada'};
+ updatePair();
+ if(key==='zigbee'){
+   const deadline=Date.now()+60000;
+   pairTimer=setInterval(()=>{
+     const seconds=Math.ceil((deadline-Date.now())/1000);
+     if(seconds<=0){clearInterval(pairTimer);pairDemo.step='expired';updatePair();return;}
+     const counter=$('[data-pair-seconds]');if(counter)counter.textContent=seconds+' s';
+   },250);
+ }
+}
+document.addEventListener('submit',event=>{
+ const form=event.target.closest('[data-pair-form]');if(!form)return;
+ event.preventDefault();
+ const fields=new FormData(form);
+ if(form.dataset.pairForm==='setup'){
+   const nome=String(fields.get('nome')||'').trim();if(!nome)return;
+   pairDemo={...pairDemo,step:'done',nome,ambiente:String(fields.get('ambiente'))};
+ }else{
+   form.reset();pairDemo.step='setup';
+ }
+ updatePair();
+});
+const lightText=(name,index,value,filled)=>'<span class="light-text'+(filled?' filled':'')+'" aria-hidden="true"><span>'+name+'</span><span data-level="'+index+'">'+(value?value+'%':'Desligado')+'</span></span>';
+const railButton=(label,key,glyph=key)=>'<button type="button" data-action="nav:'+key+'" aria-current="'+(focusSection===key)+'" aria-label="'+label+'" '+(key==='bell'?'class="rail-alert"':'')+'>'+icon(glyph)+'<span>'+label+'</span></button>';
+function render(){
+ const railScroll=$('.nav')?.scrollTop||0;
+ const name=state.room===1?'Bedroom':cameras[state.camera], [song,artist]=track(), power=[...levels(),state.speaker,state.climate].filter(Boolean).length;
+ const nav=[['Casa','home'],['Câmeras','camera'],['TV','tv'],['Luzes','zap'],['Ajustes','settings']];
+ $('#shell').innerHTML='<header class="top"><div class="identity"><span class="mark" aria-hidden="true">DV</span><div><h1 data-greeting>'+greeting()+'</h1><p class="small">'+power+(power===1?' aparelho ligado · ':' aparelhos ligados · ')+temp()+' dentro, 28° fora</p></div></div><div class="status"><strong data-clock></strong><p class="small">'+icon('wifi')+' Home_5G</p></div></header>'+
+ '<nav class="nav" aria-label="Painel da casa"><time data-rail-clock></time><span class="rail-wifi" title="Home_5G" aria-label="Wi-Fi conectado">'+icon('wifi')+'</span>'+nav.map(([label,key])=>railButton(label,key)).join('')+
+ '<div class="rail-shortcuts" role="group" aria-label="Atalhos de cenas">'+sceneDefs.map(([key,label,glyph])=>'<button type="button" data-action="scene:'+key+'" aria-label="'+label+'" aria-pressed="'+(state.scene===key)+'">'+icon(glyph)+'<span>'+label+'</span></button>').join('')+
+ railButton('Conectar','connect','wifi')+'</div>'+railButton('Alertas','bell')+railButton('Sair','logout','door')+'</nav>'+
+ (connectionsOpen?connectionsView():'<div class="room-switch pill-row" role="group" aria-label="Ambiente">'+rooms.map((room,i)=>b(room,'room:'+i,null,'aria-pressed="'+(state.room===i)+'"')).join('')+'</div>'+
+ '<main class="layout"><section class="col">'+
+ '<article class="card camera" id="camera"><div class="feed feed-'+(state.room?'bedroom':cameras[state.camera].toLowerCase())+' '+(state.camOn?'':'off ')+(full?'overlay-feed':'')+'"><div class="feed-meta"><span title="Câmera simulada"><i class="dot"></i>'+(state.camOn?'Ao vivo':'Desconectada')+' · '+roomLabel[name]+'</span><span data-clock></span>'+ (full?go('Fechar câmera','full','close'):'')+'</div></div><div class="camera-bar"><strong>'+roomLabel[name]+'</strong><div class="row">'+go('Gravar','toggle:record','record',state.record)+go('Microfone da câmera','toggle:mic','mic',state.mic)+go('Ampliar câmera','full','max')+go('Ligar câmera','toggle:camOn','power',state.camOn)+'</div></div></article>'+
+ '<article class="card scenes-card">'+heading('Cenas')+'<div class="scenes">'+sceneDefs.map(([n,label,i])=>'<button type="button" data-action="scene:'+n+'" class="scene '+(flash===n?'flash':'')+'" aria-pressed="'+(state.scene===n)+'">'+icon(i)+'<span>'+label+'</span></button>').join('')+'</div></article>'+
+ '<article class="card player" id="player">'+heading('Tocando agora','Sala',go('Favoritar faixa','toggle:liked','heart',state.liked))+'<div class="player-inner"><div class="cover" aria-hidden="true"></div><div class="player-info"><strong>'+song+'</strong><small>'+artist+'</small><input class="track-progress" type="range" min="0" max="180" aria-label="Progresso da faixa" data-range="progress" value="'+state.progress+'"><p class="small" data-track-time>'+remaining()+'</p></div></div><div class="transport">'+go('Faixa anterior','track','left')+b(state.play?'Pausar música':'Tocar música','toggle:play',state.play?'pause':'play','class="play"')+go('Próxima faixa','track','right')+b(state.volume+'%','sheet:speaker','speaker','title="Volume do som"')+'</div></article></section>'+
+ '<section class="col"><article class="card camera-panel" id="cameras">'+heading('Câmeras',state.room?'1 câmera · Quarto':'3 câmeras · 2 portões')+'<div class="camera-grid">'+(state.room?['Bedroom']:cameras).map((n,i)=>'<button type="button" class="cam-tile" data-action="camera:'+i+'" aria-pressed="'+(state.room===1||state.camera===i)+'"><div class="preview">'+icon('camera')+'</div><strong>'+roomLabel[n]+'</strong><small>Último movimento às 20:31</small></button>').join('')+'</div>'+
+ (state.room?'':state.doors.map((isOpen,i)=>'<div class="door"><div><strong>'+(i===0?'Portão grande':'Portão pequeno')+'</strong><br><small>'+(isOpen?'Aberto':'Fechado')+'</small></div>'+b(isOpen?'Fechar':'Abrir','garage:'+i,null,'class="primary"')+'</div>').join(''))+'</article>'+
+ '<article class="card climate" id="settings">'+heading('Ar-condicionado',state.climate?'Auto · ventilação '+['baixa','média','alta'][state.fan]:'Desligado',toggle('Ligar ar-condicionado','climate'))+(state.room?'<div class="telemetry"><span class="badge">Home_5G · 412 Mbps</span><span class="badge">28° fora · Céu nublado</span></div>':'')+'<div class="climate-body"><div class="dial"><svg viewBox="0 0 76 59" fill="none" aria-hidden="true"><defs><linearGradient id="clima-cor"><stop stop-color="#22C3E6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M7 47a32 32 0 1 1 62 0" stroke="#1E3A5F" stroke-width="5"/><path d="M7 47a32 32 0 0 1 55-29" stroke="url(#clima-cor)" stroke-width="5" stroke-linecap="round"/></svg><span>'+temp()+'</span></div><div class="climate-controls">'+b('−','temp:-1',null,'title="Diminuir temperatura"').replace('aria-label="−"','aria-label="Diminuir temperatura"')+b('+','temp:1',null,'title="Aumentar temperatura"').replace('aria-label="+"','aria-label="Aumentar temperatura"')+b('Ventilação','fan')+'</div></div></article>'+
+ '<article class="card lights" id="lights">'+heading(state.room?'Luz do quarto':'Luzes',state.room?(state.warm?'Quente':'Fria')+' · '+state.bedroom+'%':levels().filter(Boolean).length+' de 3 ligadas')+
+ lightNames().map((n,i)=>'<label class="light" style="--level:'+levels()[i]+'%">'+lightText(roomLabel[n],i,levels()[i],false)+lightText(roomLabel[n],i,levels()[i],true)+'<input type="range" min="0" max="100" value="'+levels()[i]+'" aria-label="Nível de luz · '+roomLabel[n]+'" data-range="light:'+i+'"></label>').join('')+
+ (state.room?'<div class="pill-row">'+b('Quente','warm:1',null,'aria-pressed="'+state.warm+'"')+b('Fria','warm:0',null,'aria-pressed="'+!state.warm+'"')+'</div>':'')+'</article>'+
+ '</section>'+
+ '<section class="col"><article class="card tv" id="tv">'+heading('TV · '+roomLabel[state.tvRoom],state.tv?'Ligado · '+state.source:'Desligado',toggle('Ligar TV','tv'))+'<div class="pill-row" role="group" aria-label="Ambiente da TV">'+['Off','Loft','Gym','Desk'].map(n=>b(roomLabel[n],'tvRoom:'+n,null,'aria-pressed="'+(n==='Off'?!state.tv:state.tv&&state.tvRoom===n)+'"')).join('')+'</div>'+
+ '<div class="heading" style="margin-top:8px"><h2>Aplicativos</h2><div class="pill-row">'+['HDMI 1','HDMI 2'].map(n=>b(n,'source:'+n,null,'aria-pressed="'+(state.source===n)+'"')).join('')+'</div></div><div class="apps">'+services.map(([type,n])=>'<button type="button" data-action="source:'+n+'" aria-pressed="'+(state.source===n)+'"><small>'+type+'</small>'+n+'</button>').join('')+'</div>'+
+ '<div class="transport">'+b('−10 s','seek:-10')+b(state.tvPlay?'Pausar TV':'Reproduzir TV','toggle:tvPlay',state.tvPlay?'pause':'play','class="play"')+b('+10 s','seek:10')+b('Volume','sheet:tv','speaker','title="Volume da TV"')+'</div><p class="small" style="margin-top:6px">Reprodução · '+state.tvProgress+' s</p></article>'+
+ '<section class="stats" aria-label="Atalhos de aparelhos">'+[['Clima','temp','climate',state.climate?temp()+' · Auto':'Desligado'],['Porta da frente','lock','locked',state.locked?'Trancada':'Destrancada'],['Som','speaker','speaker',state.speaker?'Low Tide · '+state.volume+'%':'Desligado']].map(([title,symbol,key,sub])=>'<article class="card mini mini-'+key+'"><div class="row">'+icon(symbol)+toggle(title,key)+'</div><strong>'+title+'</strong><small>'+sub+'</small></article>').join('')+'</section>'+
+ '</section></main>')+
+ '<p class="event" role="status">'+message+'</p>';
+ $('.nav').scrollTop=railScroll;
+ updateClock();
+}
+function remaining(){const secs=180-state.progress;return '−'+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');}
+function updateClock(){const clock=new Date().toLocaleTimeString('pt-BR',{timeZone,hour:'numeric',minute:'2-digit',second:'2-digit'});document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=clock);const title=$('[data-greeting]');if(title)title.textContent=greeting();const rail=$('[data-rail-clock]');if(rail)rail.textContent=new Date().toLocaleTimeString('pt-BR',{timeZone,hour:'numeric',minute:'2-digit',hour12:false});}
+function notify(text){message=text;clearTimeout(messageTimer);messageTimer=setTimeout(()=>{message='';const el=$('.event');if(el)el.textContent='';},2400);}
+function changeScene(n){
+ const values={Morning:[[80,80,80],80,55,true,false],Away:[[0,0,0],0,0,false,false],Movie:[[20,15,0],25,55,true,true],Sleep:[[0,0,0],0,10,true,false]};
+ const [lights,bed,volume,speaker,tv]=values[n];Object.assign(state,{lights,bedroom:bed,volume,speaker,tv,locked:true,scene:n});
+ flash=n;clearTimeout(flashTimer);flashTimer=setTimeout(()=>{$('.scene.flash')?.classList.remove('flash');flash=null;},1000);
+ notify(sceneDefs.find(([key])=>key===n)[1]+' · Cena aplicada');
+}
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function sheetValue(){return sheetMode==='tv'?state.tvVolume:state.volume;}
+function openSheet(mode,opener){
+ sheetMode=mode;returnFocus=opener;const el=$('#sheet');el.hidden=false;$('#shell').inert=true;
+ el.innerHTML='<section class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="volume-title"><div class="sheet-heading"><div><p class="small">'+(mode==='tv'?'TV':'Som')+' · '+(mode==='tv'?roomLabel[state.tvRoom]:'Sala')+'</p><h2 id="volume-title">Volume</h2></div>'+go('Fechar volume','close-sheet','close')+'</div><div class="volume" data-volume>'+sheetValue()+'%</div><label>'+icon('speaker')+'<input type="range" min="0" max="100" aria-label="Volume" data-range="volume" value="'+sheetValue()+'"></label><div class="quick">'+[25,50,75,100].map(n=>b(n+'%','volume:'+n)).join('')+'</div></section>';
+ el.querySelector('button').focus();
+}
+function setVolume(n){state[sheetMode==='tv'?'tvVolume':'volume']=n;persist();const value=$('[data-volume]');if(value)value.textContent=n+'%';const input=$('[data-range=volume]');if(input)input.value=n;}
+function closeSheet(){const action=returnFocus?.dataset.action;sheetMode=null;$('#sheet').hidden=true;$('#shell').inert=false;returnFocus=null;render();if(action)document.querySelector('[data-action="'+action+'"]')?.focus();}
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('click',e=>{
+ if(e.target===$('#sheet')){closeSheet();return;}
+ const target=e.target.closest('[data-action]');if(!target)return;
+ const [type,arg]=target.dataset.action.split(':');
+ switch(type){
+ case 'sheet':openSheet(arg,target);return;
+ case 'close-sheet':closeSheet();return;
+ case 'volume':setVolume(Number(arg));return;
+ case 'pair':openPair(arg);return;
+ case 'pair-found':clearInterval(pairTimer);if(pairDemo){pairDemo.step='setup';updatePair();}return;
+ case 'pair-remove':clearInterval(pairTimer);pairDemo=null;updatePair();return;
+ case 'nav':{
+   if(arg==='logout'){
+     target.disabled=true;
+     club.call('sair',{sessao:session}).then(r=>{
+       if(r.ok||r.http===401){club.set(null);location.replace('/club/');}
+       else throw Error();
+     }).catch(()=>{target.disabled=false;notify('Não foi possível sair. Tente novamente.');render();});
+     return;
+   }
+   connectionsOpen=arg==='settings'||arg==='connect';
+   focusSection=arg;if(arg==='bell')notify('Último movimento às 20:31 · Estúdio');
+   render();
+   const panel=$('#'+({home:'camera',cameras:'cameras',tv:'tv',settings:'settings',zap:'lights'}[arg]));
+   if(panel){panel.scrollIntoView({block:'nearest',behavior:'smooth'});panel.classList.add('panel-flash');setTimeout(()=>panel.classList.remove('panel-flash'),950);}return;
+ }
+ case 'scene':navigator.vibrate?.(25);changeScene(arg);break;
+ case 'toggle':state[arg]=!state[arg];if(arg==='tv'&&!state.tv)state.tvPlay=false;if(arg==='tvPlay'&&state.tvPlay)state.tv=true;break;
+ case 'camera':state.camera=Number(arg);break;
+ case 'garage':{
+   const index=Number(arg);
+   if(state.doors[index]){state.doors[index]=false;break;}
+   const dialog=$('#gate-confirm');
+   dialog.returnValue='cancelar';
+   $('#gate-detail').textContent=index===0?'Abrir o portão grande?':'Abrir o portão pequeno?';
+   dialog.addEventListener('close',()=>{
+     if(dialog.returnValue==='abrir'){state.doors[index]=true;persist();render();}
+     document.querySelector('[data-action="garage:'+index+'"]')?.focus({preventScroll:true});
+   },{once:true});
+   dialog.showModal();
+   return;
+ }
+
+ case 'room':state.room=Number(arg);break;
+ case 'temp':state.temp=clamp(state.temp+Number(arg),16,30);state.climate=true;break;
+ case 'fan':state.fan=(state.fan+1)%3;break;
+ case 'warm':state.warm=arg==='1';break;
+ case 'seek':state.tvProgress=clamp(state.tvProgress+Number(arg),0,9999);break;
+ case 'source':state.source=arg;state.tv=true;state.tvProgress=0;break;
+ case 'tvRoom':state.tv=arg!=='Off';if(state.tv)state.tvRoom=arg;else state.tvPlay=false;break;
+ case 'track':state.track=1-state.track;state.progress=0;break;
+ case 'full':full=!full;break;
+ default:return;
+ }
+ persist(); render(); if(e.detail===0)document.querySelector('[data-action="'+target.dataset.action+'"]')?.focus();
+});
+document.addEventListener('input',e=>{
+ const tag=e.target.dataset.range;if(!tag)return;const n=Number(e.target.value);
+ if(tag==='volume'){setVolume(n);return;}
+ if(tag==='progress'){state.progress=n;const time=$('[data-track-time]');if(time)time.textContent=remaining();}
+ if(tag.startsWith('light:')){
+  const i=Number(tag.split(':')[1]); if(state.room)state.bedroom=n;else state.lights[i]=n;
+  const row=e.target.closest('.light');row.style.setProperty('--level',n+'%');row.querySelectorAll('[data-level]').forEach(label=>{label.textContent=n?n+'%':'Desligado';});
+ }
+ persist();
+});
+document.addEventListener('change',e=>{
+ if(e.target.dataset.range?.startsWith('light:')){const tag=e.target.dataset.range;render();document.querySelector('[data-range="'+tag+'"]')?.focus({preventScroll:true});}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(sheetMode){closeSheet();}else if(full){full=false;render();}}
+ if(e.key==='Tab'&&sheetMode){const elements=[...$('#sheet').querySelectorAll('button,input')];const first=elements[0],last=elements.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
+render();setInterval(()=>{updateClock();if(state.play){state.progress=(state.progress+1)%181;const input=$('[data-range=progress]');if(input)input.value=state.progress;const time=$('[data-track-time]');if(time)time.textContent=remaining();}},1000);
+})();
+</script>
+</body>
+</html>
