@@ -1,0 +1,19 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#070b14;color:#f2f4f7}
+*{box-sizing:border-box;touch-action:manipulation}
+html,body{overscroll-behavior:none}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(145deg,#070b14,#0b1426);padding:16px}
+main{width:min(100%,420px);padding:clamp(18px,4vw,32px);border:1px solid #1e3a5f;background:linear-gradient(145deg,#0f1a2e,#132340);border-radius:22px}
+h1{margin:12px 0 4px;line-height:1.05}
+p{margin:0;color:#a6b7ca}
+.brand{display:inline-block;background:#e0ff00;color:#070b14;border-radius:999px;font-weight:800;padding:6px 14px;text-decoration:none}
+form{display:grid;gap:12px;margin-top:20px}
+label{display:grid;gap:4px;font-weight:650}
+input,button{font:inherit;font-size:16px;border-radius:10px;min-height:42px;padding:7px 10px;border:1px solid #345477}
+input{min-width:0;width:100%;background:#0b1426;color:#f2f4f7}
+button{background:#e0ff00;color:#070b14;font-weight:750;cursor:pointer}
+button[type=button]{background:#172d48;color:#f2f4f7}
+button:disabled{opacity:.65}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+#status:empty{display:none}
+
+.private-wordmark{white-space:nowrap;display:inline-flex;align-items:baseline;font-weight:850;letter-spacing:-.055em;color:#f2f4f7;font-size:clamp(25px,5vw,37px);line-height:1.1;margin:0 0 5px}.private-wordmark small{font-size:.44em;letter-spacing:-.035em;color:inherit}.real-greeting{font-weight:650;margin:4px 0 2px}
