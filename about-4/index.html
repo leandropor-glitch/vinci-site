@@ -3,12 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Excluir conta e dados | VINCI</title>
-  <link rel="canonical" href="https://www.vinciautomacao.com/about-4.html">
-  <meta http-equiv="refresh" content="0; url=../about-4.html">
+  <title>Excluir conta e dados de Vinci, Felyx ou Leda | Vinci Lab</title>
+  <meta name="description" content="Solicite a exclusão da sua conta e dos dados associados a Vinci, Felyx ou Leda. Envie a solicitação por e-mail mesmo sem acesso ao aplicativo.">
+  <link rel="canonical" href="https://www.vinciautomacao.com/about-4">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root { color-scheme: dark; --bg: #080b0d; --panel: #12171b; --line: #2b353b; --text: #f5f7f8; --muted: #b3c0c6; --volt: #dcff00; --orange: #f28a35; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at 20% 0%, #182127 0, var(--bg) 42%); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 38px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 30px; }
+    .eyebrow { color: var(--volt); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 12px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.04; margin: 0 0 16px; letter-spacing: -.04em; }
+    h2 { font-size: 1.35rem; line-height: 1.2; margin: 32px 0 12px; }
+    p { margin: 0 0 15px; }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 760px; }
+    .notice { background: #192126; border: 1px solid #4a5b65; border-radius: 16px; padding: 18px 20px; margin: 26px 0; }
+    .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 28px; }
+    .app { display: flex; flex-direction: column; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .app.vinci { border-color: #6087be; }
+    .app.vinci h3 { color: #aaceff; }
+    .app.vinci .button { background: #aaceff; border-color: #aaceff; }
+    .app.leda .button { background: var(--orange); border-color: var(--orange); }
+    .app.felyx { border-color: #718500; }
+    .app.leda { border-color: #985623; }
+    .app h3 { margin: 0; font-size: 1.2rem; }
+    .app.felyx h3 { color: var(--volt); }
+    .app.leda h3 { color: var(--orange); }
+    .steps { counter-reset: step; padding: 0; list-style: none; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; margin: 16px 0; align-items: start; }
+    .steps li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--volt); color: #111; font-weight: 800; }
+    a { color: var(--volt); overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .button { margin-top: auto; text-align: center; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 10px; padding: 10px 18px; font-weight: 700; text-decoration: none; border: 1px solid var(--volt); background: var(--volt); color: #111; }
+    footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 780px) { main { padding-top: 26px; } header { padding-bottom: 4px; margin-bottom: 20px; } h2 { margin-top: 20px; } .app { padding: 16px; } .apps { grid-template-columns: 1fr; } .button { width: 100%; } }
+  </style>
 </head>
 <body>
-  <p>Abra a página de exclusão de conta da VINCI: <a href="../about-4.html">about-4.html</a></p>
-  <script>location.replace('../about-4.html')</script>
+  <main>
+    <header>
+      <p class="eyebrow">Vinci Lab · VINCI Automação</p>
+      <h1>Excluir conta e dados</h1>
+      <p class="lead">Você pode pedir a exclusão da conta e dos dados de Vinci, Felyx ou Leda mesmo sem acesso ao aplicativo.</p>
+    </header>
+
+    <section aria-labelledby="escolha">
+      <h2 id="escolha">Escolha o aplicativo</h2>
+      <p>Toque no botão, informe o e-mail ou telefone da conta e envie a mensagem.</p>
+      <div class="apps">
+        <article class="app vinci" data-package="com.vinci.automacao">
+          <h3>Vinci</h3>
+          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Vinci&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Vinci%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Vinci por e-mail">Solicitar exclusão</a>
+        </article>
+        <article class="app felyx" data-package="com.vinci.felyx">
+          <h3>Felyx iA VINCI</h3>
+          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Felyx&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Felyx%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Felyx por e-mail">Solicitar exclusão</a>
+        </article>
+        <article class="app leda" data-package="com.vinciautomacao.leda">
+          <h3>Leda VINCI AI</h3>
+          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Leda&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Leda%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Leda por e-mail">Solicitar exclusão</a>
+        </article>
+      </div>
+      <p class="notice">Se o e-mail não abrir, escreva para <a href="mailto:suporte@vinciautomacao.com">suporte@vinciautomacao.com</a>. Informe o nome do aplicativo e o e-mail ou telefone da conta. <strong>Nunca envie senha, código de acesso ou token.</strong></p>
+    </section>
+
+    <h2>Como funciona o pedido</h2>
+    <ol class="steps">
+      <li><div>Envie a solicitação de exclusão da conta e dos dados do aplicativo escolhido. Se houver mais de uma casa vinculada, indique qual deve ser desvinculada.</div></li>
+      <li><div>A VINCI confirmará o recebimento e poderá pedir uma comprovação mínima de que a conta é sua.</div></li>
+      <li><div>Após a confirmação, excluiremos a conta e os dados associados sob nosso controle e informaremos o resultado por e-mail.</div></li>
+    </ol>
+
+    <h2>O que será excluído</h2>
+    <p>O pedido abrange a conta do aplicativo escolhido, o perfil, os vínculos com a casa, as configurações e os históricos associados à conta que a VINCI mantém para prestar o serviço.</p>
+    <p>Se você usa uma integração externa, pode ser necessário revogar o acesso ou excluir dados diretamente na conta do provedor. A VINCI orientará você quando for preciso.</p>
+
+    <h2>Quais dados podem ser mantidos</h2>
+    <p>Alguns registros podem precisar ser mantidos por segurança, prevenção de fraudes, obrigação legal ou defesa de direitos. Nesses casos, informaremos quais dados serão mantidos, por qual motivo e por quanto tempo ou qual critério define esse período.</p>
+
+    <footer>
+      <p><a href="https://www.vinciautomacao.com/privacidade.html">Política de privacidade do site da VINCI</a></p>
+      <p>Vinci Lab · VINCI Automação<br>Atualizada em 13 de dezembro de 2026.</p>
+    </footer>
+  </main>
 </body>
 </html>
