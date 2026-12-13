@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Excluir conta e dados de Vinci, Felyx ou Leda | Vinci Lab</title>
+  <title>Excluir dados ou conta de Vinci, Felyx ou Leda | Vinci Lab</title>
   <meta name="description" content="Solicite a exclusão da sua conta e dos dados associados a Vinci, Felyx ou Leda. Envie a solicitação por e-mail mesmo sem acesso ao aplicativo.">
   <link rel="canonical" href="https://www.vinciautomacao.com/about-4">
   <meta name="robots" content="index, follow">
@@ -30,6 +30,7 @@
     .app h3 { margin: 0; font-size: 1.2rem; }
     .app.felyx h3 { color: var(--volt); }
     .app.leda h3 { color: var(--orange); }
+    .dados { display:flex; justify-content:center; align-items:center; min-height:46px; text-align:center; font-weight:600; text-underline-offset:4px; }
     .steps { counter-reset: step; padding: 0; list-style: none; }
     .steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; margin: 16px 0; align-items: start; }
     .steps li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--volt); color: #111; font-weight: 800; }
@@ -44,38 +45,44 @@
   <main>
     <header>
       <p class="eyebrow">Vinci Lab · VINCI Automação</p>
-      <h1>Excluir conta e dados</h1>
-      <p class="lead">Você pode pedir a exclusão da conta e dos dados de Vinci, Felyx ou Leda mesmo sem acesso ao aplicativo.</p>
+      <h1>Excluir dados ou conta</h1>
+      <p class="lead">Peça a exclusão de dados específicos mantendo sua conta ou exclua a conta inteira, mesmo sem acesso ao aplicativo.</p>
     </header>
 
     <section aria-labelledby="escolha">
       <h2 id="escolha">Escolha o aplicativo</h2>
-      <p>Toque no botão, informe o e-mail ou telefone da conta e envie a mensagem.</p>
+      <p>Escolha o tipo de pedido. Informe o e-mail ou telefone da conta e envie a mensagem.</p>
       <div class="apps">
         <article class="app vinci" data-package="com.vinci.automacao">
           <h3>Vinci</h3>
-          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Vinci&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Vinci%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Vinci por e-mail">Solicitar exclusão</a>
+          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Vinci&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Vinci%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Vinci por e-mail">Excluir conta e dados</a>
+          <a class="dados" href="mailto:suporte@vinciautomacao.com?subject=Excluir%20dados%20sem%20excluir%20a%20conta%20Vinci&amp;body=Quero%20manter%20minha%20conta%20no%20aplicativo%20Vinci%20e%20solicitar%20apenas%20a%20exclus%C3%A3o%20dos%20dados%20indicados%20abaixo.%0D%0A%0D%0ADados%20que%20desejo%20excluir%20e%20per%C3%ADodo%2C%20se%20aplic%C3%A1vel%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%0D%0A" aria-label="Excluir dados sem excluir a conta Vinci">Excluir só alguns dados</a>
         </article>
         <article class="app felyx" data-package="com.vinci.felyx">
           <h3>Felyx iA VINCI</h3>
-          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Felyx&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Felyx%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Felyx por e-mail">Solicitar exclusão</a>
+          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Felyx&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Felyx%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Felyx por e-mail">Excluir conta e dados</a>
+          <a class="dados" href="mailto:suporte@vinciautomacao.com?subject=Excluir%20dados%20sem%20excluir%20a%20conta%20Felyx&amp;body=Quero%20manter%20minha%20conta%20no%20aplicativo%20Felyx%20e%20solicitar%20apenas%20a%20exclus%C3%A3o%20dos%20dados%20indicados%20abaixo.%0D%0A%0D%0ADados%20que%20desejo%20excluir%20e%20per%C3%ADodo%2C%20se%20aplic%C3%A1vel%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%0D%0A" aria-label="Excluir dados sem excluir a conta Felyx">Excluir só alguns dados</a>
         </article>
         <article class="app leda" data-package="com.vinciautomacao.leda">
           <h3>Leda VINCI AI</h3>
-          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Leda&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Leda%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Leda por e-mail">Solicitar exclusão</a>
+          <a class="button" href="mailto:suporte@vinciautomacao.com?subject=Exclus%C3%A3o%20de%20conta%20Leda&amp;body=Solicito%20a%20exclus%C3%A3o%20da%20minha%20conta%20no%20aplicativo%20Leda%20e%20dos%20dados%20associados.%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%3A%20%0D%0ACasa%20vinculada%20(se%20necess%C3%A1rio)%3A%20" aria-label="Solicitar exclusão da conta Leda por e-mail">Excluir conta e dados</a>
+          <a class="dados" href="mailto:suporte@vinciautomacao.com?subject=Excluir%20dados%20sem%20excluir%20a%20conta%20Leda&amp;body=Quero%20manter%20minha%20conta%20no%20aplicativo%20Leda%20e%20solicitar%20apenas%20a%20exclus%C3%A3o%20dos%20dados%20indicados%20abaixo.%0D%0A%0D%0ADados%20que%20desejo%20excluir%20e%20per%C3%ADodo%2C%20se%20aplic%C3%A1vel%0D%0A%0D%0AE-mail%20ou%20telefone%20da%20conta%0D%0A" aria-label="Excluir dados sem excluir a conta Leda">Excluir só alguns dados</a>
         </article>
       </div>
-      <p class="notice">Se o e-mail não abrir, escreva para <a href="mailto:suporte@vinciautomacao.com">suporte@vinciautomacao.com</a>. Informe o nome do aplicativo e o e-mail ou telefone da conta. <strong>Nunca envie senha, código de acesso ou token.</strong></p>
+      <p class="notice">Se o e-mail não abrir, escreva para <a href="mailto:suporte@vinciautomacao.com">suporte@vinciautomacao.com</a>. Informe o aplicativo, o e-mail ou telefone da conta e o que deseja excluir. <strong>Nunca envie senha, código de acesso ou token.</strong></p>
     </section>
 
-    <h2>Como funciona o pedido</h2>
+    <h2 id="dados">Excluir dados e manter a conta</h2>
+    <p>Escolha “Excluir só alguns dados” no aplicativo acima. Indique quais dados deseja remover, como um histórico ou uma configuração salva, e o período, se necessário. Esse pedido mantém a conta ativa. Se algum dado for indispensável para manter a conta, o suporte explicará as opções disponíveis.</p>
+
+    <h2>Excluir a conta inteira</h2>
     <ol class="steps">
-      <li><div>Envie a solicitação de exclusão da conta e dos dados do aplicativo escolhido. Se houver mais de uma casa vinculada, indique qual deve ser desvinculada.</div></li>
+      <li><div>Escolha “Excluir conta e dados” e envie a solicitação. Se houver mais de uma casa vinculada, indique qual deve ser desvinculada.</div></li>
       <li><div>A VINCI confirmará o recebimento e poderá pedir uma comprovação mínima de que a conta é sua.</div></li>
       <li><div>Após a confirmação, excluiremos a conta e os dados associados sob nosso controle e informaremos o resultado por e-mail.</div></li>
     </ol>
 
-    <h2>O que será excluído</h2>
+    <h2>O que a exclusão da conta inclui</h2>
     <p>O pedido abrange a conta do aplicativo escolhido, o perfil, os vínculos com a casa, as configurações e os históricos associados à conta que a VINCI mantém para prestar o serviço.</p>
     <p>Se você usa uma integração externa, pode ser necessário revogar o acesso ou excluir dados diretamente na conta do provedor. A VINCI orientará você quando for preciso.</p>
 
